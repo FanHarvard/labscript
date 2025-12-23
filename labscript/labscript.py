@@ -56,7 +56,7 @@ from .core import (
     PseudoclockDevice,
     TriggerableDevice,
 )
-from .inputs import AnalogIn
+from .inputs import AnalogIn, Counter
 from .outputs import (
     Output,
     AnalogOut,
