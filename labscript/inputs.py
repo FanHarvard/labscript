@@ -99,9 +99,12 @@ class Counter(Device):
             monitor: Optional ChannelMonitor for manual and buffered streaming.
             **kwargs: Passed to :func:`Device.__init__`.
         """
-        from pythonlib.online_monitor import ChannelMonitor
-        if monitor is not None and not isinstance(monitor, ChannelMonitor):
-            raise LabscriptError("Counter monitor must be a ChannelMonitor")
+        if monitor is not None:
+            # ChannelMonitor lives in the lab's userlib, not in labscript: import it
+            # only when a monitor is given, so a Counter without one needs no userlib.
+            from pythonlib.online_monitor import ChannelMonitor
+            if not isinstance(monitor, ChannelMonitor):
+                raise LabscriptError("Counter monitor must be a ChannelMonitor")
         self.monitor = monitor.to_dict() if monitor is not None else None
         self.acquisitions = []
         self.edge_terminal = edge_terminal
